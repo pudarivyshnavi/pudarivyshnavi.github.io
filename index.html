@@ -1,0 +1,396 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Pudari Vyshnavi | Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d18; --surface: #131727; --surface-alt: #191e32;
+      --text: #f1f3ff; --muted: #aab3cc; --line: #2a3049;
+      --accent: #b7a5ff; --blue: #8bbdff; --green: #6bddae;
+      --error: #ff9d9d;
+      --button: #b8a7ff; --button-text: #19132c; --halo: #28204c;
+      --shadow: 0 20px 55px #0003;
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f2f4fb; --surface: #fff; --surface-alt: #edf0fa;
+      --text: #192039; --muted: #505d76; --line: #d5dcef;
+      --accent: #5940b5; --blue: #245eab; --green: #14734c;
+      --error: #a82735;
+      --button: #5940b5; --button-text: #fff; --halo: #ddd9ff;
+      --shadow: 0 16px 45px #313b6614;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background: radial-gradient(ellipse at 12% 0%, var(--halo), transparent 35rem), var(--bg);
+      font: 1rem/1.65 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    svg { display: block; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .skip { position: fixed; top: -80px; left: 16px; z-index: 10; padding: 10px 16px; background: var(--surface); }
+    .skip:focus { top: 12px; }
+    .site-header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: -.04em; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #7564d8, #315b99); color: #fff; font-size: .9rem; }
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a { color: var(--muted); font-size: .9rem; font-weight: 600; transition: color .2s; }
+    nav a:hover { color: var(--accent); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px;
+      background: var(--surface-alt); color: var(--text); font-weight: 650; font-size: .9rem;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .button:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 5px 18px #7360dd25; }
+    .primary { background: var(--button); color: var(--button-text); border-color: transparent; }
+    .icon { width: 19px; height: 19px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-button { padding: 9px 12px; white-space: nowrap; }
+    main { padding: 40px 0 24px; }
+    .surface {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      box-shadow: var(--shadow); transition: border-color .25s, box-shadow .25s, transform .25s;
+    }
+    .surface:hover { border-color: var(--accent); box-shadow: var(--shadow), 0 0 24px #8068ed18; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr); align-items: center;
+      gap: 28px; padding: clamp(24px, 4.2vw, 54px); position: relative; overflow: hidden;
+      background: linear-gradient(125deg, var(--surface) 45%, var(--surface-alt));
+    }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .15em; font-size: .72rem; font-weight: 750; margin: 0 0 12px; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 30px; padding: 5px 12px; color: var(--green); font-size: .8rem; font-weight: 650; margin-bottom: 18px; background: var(--surface); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px #36bd8230; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(2.25rem, 5.2vw, 4.2rem); line-height: 1.08; letter-spacing: -.065em; margin-bottom: 12px; }
+    .role { font-size: clamp(1rem, 2vw, 1.25rem); line-height: 1.5; color: var(--accent); font-weight: 650; margin-bottom: 16px; }
+    .summary { color: var(--muted); max-width: 660px; margin-bottom: 22px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .email { display: inline-block; margin-top: 16px; color: var(--muted); overflow-wrap: anywhere; }
+    .email:hover { color: var(--accent); text-decoration: underline; }
+    .feedback { margin: 5px 0 0; min-height: 1.5em; color: var(--green); font-size: .85rem; }
+    .feedback.error { color: var(--error); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .hero-art { width: 100%; max-width: 350px; justify-self: center; aspect-ratio: 1; position: relative; display: grid; place-items: center; }
+    .hero-art svg { width: 100%; height: 100%; position: absolute; inset: 0; }
+    .monogram {
+      position: relative; display: grid; place-items: center; width: 40%; aspect-ratio: 1;
+      border-radius: 25%; background: linear-gradient(135deg, #7160d7, #375caa, #7250c1);
+      background-size: 180% 180%; animation: gradient 12s ease infinite alternate;
+      border: 1px solid #c1baff88; color: white; box-shadow: 0 10px 40px #5544c555;
+      font-size: clamp(2rem, 5vw, 4rem); font-weight: 750; letter-spacing: -.07em;
+    }
+    .section { margin-top: 44px; }
+    .section-heading { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+    .section-heading h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.045em; line-height: 1.2; margin: 0; }
+    .section-number { color: var(--accent); font-size: .78rem; letter-spacing: .1em; font-weight: 700; }
+    .highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .highlight { padding: 18px 20px; display: flex; align-items: center; gap: 13px; }
+    .skill-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: var(--surface-alt); color: var(--accent); flex-shrink: 0; }
+    .highlight strong { display: block; line-height: 1.3; }
+    .highlight small { color: var(--muted); font-size: .78rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .project { padding: 24px; min-width: 0; position: relative; }
+    .project-index { font-size: .76rem; color: var(--accent); font-weight: 700; letter-spacing: .12em; margin-bottom: 12px; }
+    h3 { font-size: 1.22rem; line-height: 1.35; letter-spacing: -.025em; margin-bottom: 9px; }
+    .project p, .detail p { color: var(--muted); margin-bottom: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { border-radius: 8px; background: var(--surface-alt); color: var(--accent); border: 1px solid var(--line); padding: 3px 9px; font-size: .76rem; font-weight: 600; transition: transform .2s, border-color .2s; }
+    .tag:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .detail { padding: 24px; }
+    .detail p:last-child { margin-bottom: 0; }
+    .meta { font-size: .84rem; color: var(--accent); font-weight: 650; margin-bottom: 8px; }
+    .timeline { display: grid; gap: 14px; }
+    .skill-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .skill-group { padding: 20px; }
+    .skill-group h3 { font-size: 1rem; color: var(--accent); }
+    .skill-group p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .plain-list { margin: 0; padding-left: 20px; color: var(--muted); }
+    .plain-list li + li { margin-top: 8px; }
+    .footer { border-top: 1px solid var(--line); padding: 22px 0 28px; color: var(--muted); font-size: .85rem; }
+    .spark { position: fixed; z-index: 8; pointer-events: none; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 9px 2px var(--accent); opacity: 0; transform: translate(-50%, -50%); }
+    .spark.active { opacity: .65; }
+    .reveal { animation: enter .55s ease both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes gradient { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+    @media (max-width: 850px) {
+      .header-inner { flex-wrap: wrap; gap: 8px; padding: 10px 0; }
+      nav { order: 3; width: 100%; justify-content: space-between; gap: 12px; }
+      html { scroll-padding-top: 120px; }
+      .hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, .65fr); gap: 12px; }
+      .highlight { padding: 14px; gap: 9px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 28px); }
+      .header-inner { min-height: 60px; flex-wrap: wrap; gap: 8px; padding: 10px 0; }
+      nav { flex-wrap: wrap; gap: 6px 12px; }
+      nav a { font-size: .8rem; }
+      main { padding-top: 20px; }
+      .hero { grid-template-columns: 1fr; padding: 22px; }
+      .hero-art { max-width: 180px; grid-row: 1; }
+      .highlights, .project-grid, .detail-grid, .skill-list { grid-template-columns: 1fr; }
+      .section { margin-top: 30px; }
+      .project, .detail { padding: 19px; }
+      html { scroll-padding-top: 112px; }
+    }
+    @media (max-width: 400px) {
+      .site-header { position: static; }
+      nav { justify-content: flex-start; }
+      html { scroll-padding-top: 12px; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .spark { display: none; }
+      .surface:hover, .button:hover, .tag:hover { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+      .spark { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">PV</span>Pudari Vyshnavi</a>
+      <nav aria-label="Portfolio navigation">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+      </nav>
+      <button class="button theme-button" id="themeButton" type="button" aria-label="Switch to light mode">
+        <svg class="icon" id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"></svg><span id="themeLabel">Light mode</span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="hero surface" id="home" aria-labelledby="name">
+      <div>
+        <p class="eyebrow">Developer portfolio</p>
+        <span class="availability"><span class="dot" aria-hidden="true"></span>Open to opportunities</span>
+        <h1 id="name">Pudari Vyshnavi</h1>
+        <p class="role">Software Engineer | AI &amp; ML Enthusiast | Generative AI Developer</p>
+        <p class="summary">Motivated Computer Science and Engineering undergraduate specializing in AI and Machine Learning, with a foundation in Python, software development and Generative AI. I am interested in building intelligent applications, agentic AI systems and practical software solutions.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/pudarivyshnavi/" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a4 4 0 0 0-1-3c3-.3 6-1.5 6-6a5 5 0 0 0-1.5-3.5A5 5 0 0 0 18.5 2S17 1.7 14 4a13 13 0 0 0-6 0C5 1.7 3.5 2 3.5 2a5 5 0 0 0 0 4.5A5 5 0 0 0 2 10c0 4.5 3 5.7 6 6a4 4 0 0 0-1 3v3"/></svg>
+            GitHub profile<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <button class="button" id="copyButton" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+            Copy email
+          </button>
+        </div>
+        <a class="email" id="emailLink" href="mailto:pudarivyshnavi@gmail.com">pudarivyshnavi@gmail.com</a>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 320">
+          <defs>
+            <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a592ff"/><stop offset="1" stop-color="#6aabff"/></linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#orbit)" stroke-width="1.2" opacity=".65">
+            <circle cx="160" cy="160" r="130" stroke-dasharray="3 7"/>
+            <ellipse cx="160" cy="160" rx="143" ry="72" transform="rotate(-35 160 160)"/>
+            <ellipse cx="160" cy="160" rx="143" ry="72" transform="rotate(35 160 160)"/>
+            <circle cx="160" cy="160" r="92" opacity=".5"/>
+          </g>
+          <g fill="#a99aff"><circle cx="48" cy="99" r="4"/><circle cx="265" cy="226" r="4"/><circle cx="220" cy="42" r="3"/></g>
+        </svg>
+        <div class="monogram">PV</div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skillsTitle">
+      <div class="section-heading"><span class="section-number">01</span><h2 id="skillsTitle">Technical skills</h2></div>
+      <div class="highlights">
+        <div class="surface highlight"><span class="skill-icon" aria-hidden="true">&lt;/&gt;</span><div><strong>Python</strong><small>Programming</small></div></div>
+        <div class="surface highlight"><span class="skill-icon" aria-hidden="true">ML</span><div><strong>Machine Learning</strong><small>AI &amp; ML</small></div></div>
+        <div class="surface highlight"><span class="skill-icon" aria-hidden="true">AI</span><div><strong>Generative AI</strong><small>LLMs &amp; agents</small></div></div>
+      </div>
+      <div class="skill-list" style="margin-top: 14px">
+        <div class="surface skill-group"><h3>Programming</h3><p>Python, C, Java</p></div>
+        <div class="surface skill-group"><h3>Web development</h3><p>HTML, CSS, React, Node.js, Spring Boot, Flask</p></div>
+        <div class="surface skill-group"><h3>AI &amp; Machine Learning</h3><p>TensorFlow, Machine Learning, Deep Learning, Hugging Face Transformers</p></div>
+        <div class="surface skill-group"><h3>Generative AI</h3><p>Google Gemini, Retrieval-Augmented Generation (RAG), AI Agents, LLM Applications</p></div>
+        <div class="surface skill-group"><h3>Data science</h3><p>Pandas, NumPy, SQL, Power BI, Data Visualization</p></div>
+        <div class="surface skill-group"><h3>Tools</h3><p>Git, GitHub, Microsoft Excel, Google Workspace</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projectsTitle">
+      <div class="section-heading"><span class="section-number">02</span><h2 id="projectsTitle">Featured projects</h2></div>
+      <div class="project-grid">
+        <article class="surface project">
+          <div class="project-index">PROJECT 01</div><h3>Local Multimodal Agentic AI Platform</h3>
+          <p>Engineered a local multimodal AI platform integrating LLMs, OCR, RAG and intelligent document processing. Implemented model routing, agent orchestration and retrieval pipelines for automated task execution with on-premises inference.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Agentic AI</span><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">OCR</span><span class="tag">NLP</span><span class="tag">Local AI Models</span></div>
+        </article>
+        <article class="surface project">
+          <div class="project-index">PROJECT 02</div><h3>LLM Evaluation Dashboard</h3>
+          <p>Built an evaluation workflow for model-generated answers using 500 SQuAD v2 benchmark questions. Implemented automated Exact Match and F1 scoring and recorded response latency and token usage.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">Qwen 2.5</span><span class="tag">NLP</span><span class="tag">SQuAD</span></div>
+        </article>
+        <article class="surface project">
+          <div class="project-index">PROJECT 03</div><h3>Job Management System</h3>
+          <p>Built a job management platform using React and FastAPI. Integrated AI matching, resume analysis and interview management.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">REST APIs</span><span class="tag">JSON</span></div>
+        </article>
+        <article class="surface project">
+          <div class="project-index">PROJECT 04</div><h3>Driver Emotion Recognition System Using Ensemble Learning</h3>
+          <p>Engineered a CNN-based driver emotion recognition system using deep ensemble learning. Optimized image preprocessing, model training and performance evaluation using TensorFlow and OpenCV.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Deep Learning</span><span class="tag">OpenCV</span><span class="tag">Flask</span><span class="tag">CNN</span></div>
+        </article>
+      </div>
+      <div class="surface detail" style="margin-top: 16px">
+        <h3>Other projects</h3>
+        <div class="tags"><span class="tag">LegalLens AI</span><span class="tag">AI-Powered Finance Assistant</span><span class="tag">Social Media Platform</span><span class="tag">E-Commerce Store</span><span class="tag">Real-Time Vital Tracker</span><span class="tag">Quantum Cloud Optimizer</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experienceTitle">
+      <div class="section-heading"><span class="section-number">03</span><h2 id="experienceTitle">Professional experience</h2></div>
+      <div class="detail-grid">
+        <article class="surface detail">
+          <div class="meta">September 2026 – October 2026</div><h3>Python Developer Intern</h3>
+          <p class="meta">Saven Global Services Pvt. Ltd.</p>
+          <p>Completed a Python Developer Internship involving role-related learning and assigned development tasks. Applied Python programming skills and strengthened practical software development knowledge.</p>
+        </article>
+        <article class="surface detail">
+          <div class="meta">August 2025 – November 2025</div><h3>Artificial Intelligence Intern</h3>
+          <p class="meta">Talent Trek</p>
+          <p>Worked on AI-focused projects, technical documentation, testing, project workflows and analytical problem-solving.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="educationTitle">
+      <div class="section-heading"><span class="section-number">04</span><h2 id="educationTitle">Education</h2></div>
+      <article class="surface detail">
+        <div class="meta">Expected graduation · June 2027</div>
+        <h3>Vignana Bharathi Institute of Technology</h3>
+        <p>Hyderabad, Telangana</p>
+        <p>Bachelor of Technology in Computer Science and Engineering (AI &amp; ML)</p>
+        <span class="tag">CGPA 8.28/10</span>
+      </article>
+    </section>
+
+    <section class="section" id="certifications" aria-labelledby="certificationsTitle">
+      <div class="section-heading"><span class="section-number">05</span><h2 id="certificationsTitle">Certifications</h2></div>
+      <div class="surface detail">
+        <ul class="plain-list">
+          <li>ServiceNow Certified Application Developer (CAD)</li>
+          <li>Python Developer Internship Completion Certificate – Saven Global Services Pvt. Ltd.</li>
+          <li>Udemy Web Development Certification</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap">Pudari Vyshnavi · AveFold Software Engineer Practical</div></footer>
+  <span class="spark" id="spark" aria-hidden="true"></span>
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById('themeButton');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>';
+    const moon = '<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/>';
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const next = theme === 'dark' ? 'light' : 'dark';
+      themeLabel.textContent = next === 'light' ? 'Light mode' : 'Dark mode';
+      themeButton.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+      themeIcon.innerHTML = next === 'light' ? sun : moon;
+    }
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('profile-theme'); } catch (error) { /* Storage may be unavailable. */ }
+    setTheme(savedTheme === 'light' ? 'light' : 'dark');
+    themeButton.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(theme);
+      try { localStorage.setItem('profile-theme', theme); } catch (error) { /* Theme works for this visit. */ }
+    });
+
+    const email = document.getElementById('emailLink').textContent.trim();
+    const copyButton = document.getElementById('copyButton');
+    const feedback = document.getElementById('feedback');
+    let feedbackTimer;
+    function fallbackCopy() {
+      const field = document.createElement('textarea');
+      field.value = email;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      try {
+        field.select();
+        return document.execCommand('copy');
+      } finally {
+        field.remove();
+        copyButton.focus();
+      }
+    }
+    copyButton.addEventListener('click', async () => {
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
+      } catch (error) { /* Try the local-file fallback. */ }
+      if (!copied) {
+        try { copied = fallbackCopy(); } catch (error) { copied = false; }
+      }
+      feedback.classList.toggle('error', !copied);
+      feedback.textContent = copied ? 'Email copied to clipboard.' : 'Could not copy. Please select and copy the email address.';
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => { feedback.textContent = ''; }, 5000);
+    });
+
+    // Keep content visible by default, including when observers are unavailable.
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if ('IntersectionObserver' in window && !motion.matches) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.section').forEach(section => observer.observe(section));
+    }
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const spark = document.getElementById('spark');
+    let sparkFrame = 0, pointerX = 0, pointerY = 0;
+    document.addEventListener('pointermove', event => {
+      if (!finePointer.matches || motion.matches || event.pointerType !== 'mouse') return;
+      const target = event.target.closest('a, button, .surface, .tag');
+      spark.classList.toggle('active', Boolean(target));
+      if (!target) return;
+      pointerX = event.clientX + 9;
+      pointerY = event.clientY - 9;
+      if (!sparkFrame) {
+        sparkFrame = requestAnimationFrame(() => {
+          spark.style.left = pointerX + 'px';
+          spark.style.top = pointerY + 'px';
+          sparkFrame = 0;
+        });
+      }
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => spark.classList.remove('active'));
+    window.addEventListener('blur', () => spark.classList.remove('active'));
+  </script>
+</body>
+</html>
